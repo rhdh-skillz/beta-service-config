@@ -1,0 +1,16 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: beta-service
+  labels:
+    app: beta-service
+    app.kubernetes.io/component: beta-service
+    app.kubernetes.io/instance: beta-service
+spec:
+  to:
+    kind: Service
+    name: beta-service
+    weight: 100
+  port:
+    targetPort: http
+  wildcardPolicy: None
